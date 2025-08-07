@@ -1,0 +1,26 @@
+# Subscribe to receive notifications when a recognition is received
+subscription OnRecognitionReceived {
+  onRecognitionReceived {
+    id
+    message
+    emoji
+    visibility
+    sender {
+      name
+    }
+    createdAt
+  }
+}
+
+# Subscribe to receive new notifications
+subscription OnNotificationCreated {
+  onNotificationCreated {
+    id
+    recognition {
+      message
+      emoji
+    }
+    read
+    createdAt
+  }
+}

@@ -1,0 +1,43 @@
+# Send a recognition
+mutation SendRecognition($input: RecognitionInput!) {
+  sendRecognition(input: $input) {
+    id
+    message
+    emoji
+    visibility
+    recipient {
+      name
+    }
+    createdAt
+  }
+}
+
+# Delete a recognition
+mutation DeleteRecognition($id: ID!) {
+  deleteRecognition(id: $id)
+}
+
+# Mark notification as read
+mutation MarkNotificationRead($id: ID!) {
+  markNotificationRead(id: $id) {
+    id
+    read
+    deliveredAt
+  }
+}
+
+# Mark all notifications as read
+mutation MarkAllNotificationsRead {
+  markAllNotificationsRead
+}
+
+# Update user profile
+mutation UpdateUserProfile($input: UserUpdateInput!) {
+  updateUserProfile(input: $input) {
+    id
+    name
+    email
+    updatedAt
+  }
+}
+

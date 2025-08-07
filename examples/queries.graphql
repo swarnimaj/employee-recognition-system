@@ -1,0 +1,157 @@
+# Get current user
+query Me {
+  me {
+    id
+    name
+    email
+    role
+    team {
+      id
+      name
+    }
+  }
+}
+
+# Get a specific user
+query GetUser($id: ID!) {
+  user(id: $id) {
+    id
+    name
+    email
+    role
+    team {
+      name
+    }
+    manager {
+      name
+    }
+  }
+}
+
+# Get users in a team
+query GetTeamUsers($teamId: ID) {
+  users(teamId: $teamId) {
+    id
+    name
+    role
+  }
+}
+
+# Get recognitions with filters
+query GetRecognitions($filter: RecognitionFilter) {
+  recognitions(filter: $filter) {
+    id
+    message
+    emoji
+    visibility
+    sender {
+      name
+    }
+    recipient {
+      name
+    }
+    createdAt
+  }
+}
+
+# Get my received recognitions
+query MyRecognitionsReceived {
+  myRecognitionsReceived {
+    id
+    message
+    emoji
+    visibility
+    sender {
+      name
+    }
+    createdAt
+  }
+}
+
+# Get my notifications
+query MyNotifications {
+  myNotifications {
+    id
+    read
+    createdAt
+    recognition {
+      message
+      emoji
+    }
+  }
+}
+
+# Get analytics summary (for managers/HR/admin)
+query AnalyticsSummary($params: AnalyticsInput) {
+  analyticsSummary(params: $params) {
+    totalRecognitions
+    topEmojis {
+      emoji
+      count
+    }
+    topSenders {
+      userId
+      count
+    }
+    topRecipients {
+      userId
+      count
+    }
+    topTags {
+      tag
+      count
+    }
+  }
+}
+
+# Polling queries for fallback when subscriptions fail
+
+# Get new notifications after a specific ID (for polling)
+query NewNotifications($afterId: ID) {
+  newNotifications(afterId: $afterId) {
+    id
+    read
+    createdAt
+    recognition {
+      message
+      emoji
+      sender {
+        name
+      }
+    }
+  }
+}
+
+# Get new recognitions after a specific ID (for polling)
+query NewRecognitions($afterId: ID) {
+  newRecognitions(afterId: $afterId) {
+    id
+    message
+    emoji
+    visibility
+    sender {
+      name
+    }
+    recipient {
+      name
+    }
+    createdAt
+  }
+}
+
+# Get recognitions with polling filters
+query PollRecognitions($filter: RecognitionFilter) {
+  recognitions(filter: $filter) {
+    id
+    message
+    emoji
+    visibility
+    sender {
+      name
+    }
+    recipient {
+      name
+    }
+    createdAt
+  }
+}
